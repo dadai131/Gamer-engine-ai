@@ -30,7 +30,9 @@ export async function discover() {
     process.env.SW_ANDROID_JAR, join(vendor, 'android.jar'),
     sdk && join(sdk, 'platforms', `android-${process.env.SW_PLATFORM || '34'}`, 'android.jar'),
   ]);
-  const aapt2 = await findBinary('aapt2', process.env.SW_AAPT2, true);
+  const mode = process.env.SW_ENGINE_MODE || 'sketchware';
+  if (!['sketchware', 'auto'].includes(mode)) throw new Error('SW_ENGINE_MODE must be sketchware or auto');
+  const aapt2 = mode === 'auto' ? await findBinary('aapt2', process.env.SW_AAPT2) || await findBinary('aapt2', null, true) : await findBinary('aapt2', process.env.SW_AAPT2, true);
   const zipalign = await findBinary('zipalign', process.env.SW_ZIPALIGN, true);
   const ecj = await findFile([process.env.SW_ECJ_JAR, join(vendor, 'ecj.jar')]);
   const r8 = await findFile([process.env.SW_R8_JAR, join(vendor, 'r8.jar')]);
@@ -48,5 +50,5 @@ export async function discover() {
   const buildMissing = Object.entries({ aapt2, androidJar: platform, javaCompiler, dexCompiler })
     .filter(([, value]) => !value).map(([name]) => name);
   return { aapt2, platform, javaCompiler, dexCompiler, zipalign, signer, keytool, adb,
-    buildMissing, source: vendor };
+    buildMissing, mode, source: vendor };
 }

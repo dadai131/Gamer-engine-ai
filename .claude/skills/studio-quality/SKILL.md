@@ -6,3 +6,6 @@ Choose a coherent visual direction before writing code. Define palette, typograp
 
 ## Performance and release gate
 Use fixed-step simulation with capped catch-up, pooled particles, spatial partitioning for crowded scenes, texture atlases and viewport culling. Avoid allocations in frame loops. Design for 60 FPS but measure on device; reduce effects if frame time exceeds 16.7 ms. Include pause/resume, save recovery, touch feedback, accessible contrast and coherent typography. For each game, implement a playable loop, meaningful progression, distinct enemies, readable HUD, audio feedback and onboarding. Verify licenses before importing assets. Use generate_world for reproducible maps, search_assets for CC0 discovery and analyze_crash for log evidence. Do not claim performance or quality without tests.
+
+## Engine selection
+Default to Sketchware-compatible lightweight builds. In auto mode choose modern_app, canvas2d or gles3d based on project requirements. Do not claim unsupported external engines are installed. Check doctor before building.

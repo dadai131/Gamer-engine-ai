@@ -168,3 +168,14 @@ O pipeline portátil validado reaproveita AAPT2 e a plataforma Android do APK de
 - External skills installer remains opt-in and requires review before integration.
 
 Validation: five isolated Node tests and syntax checks. Full MCP integration, Android APK build, network asset search and device FPS were not validated in the development environment.
+
+## Sketchware-first / Auto Engine (experimental)
+
+Default: use the existing lightweight Android build pipeline. To import AAPT2 and android.jar from your own compatible Sketchware Pro APK on Termux, run:
+
+```sh
+pkg install unzip coreutils
+bash scripts/import-sketchware.sh /path/to/app-release.apk
+```
+
+The importer validates AAPT2 execution before installing it into the local toolchain. The APK is not redistributed. Use only components you have permission to use. Existing Java/D8/signing tools are still required. Set SW_ENGINE_MODE=auto to prefer the system SDK AAPT2 instead of the imported one; this does not install external engines. The AI should choose available templates based on project needs. Godot, LibGDX and native NDK integration are future work, not supported build backends yet. APK assets/libs/libs.zip and dexs.zip were observed but are not automatically linked because compatibility and licensing need verification.
