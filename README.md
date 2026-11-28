@@ -179,3 +179,6 @@ bash scripts/import-sketchware.sh /path/to/app-release.apk
 ```
 
 The importer validates AAPT2 execution before installing it into the local toolchain. The APK is not redistributed. Use only components you have permission to use. Existing Java/D8/signing tools are still required. Set SW_ENGINE_MODE=auto to prefer the system SDK AAPT2 instead of the imported one; this does not install external engines. The AI should choose available templates based on project needs. Godot, LibGDX and native NDK integration are future work, not supported build backends yet. APK assets/libs/libs.zip and dexs.zip were observed but are not automatically linked because compatibility and licensing need verification.
+
+## v4.0.0-beta.1
+New MCP tools: `select_engine` and `apply_auto_engine`. Default Sketchware-compatible native Android pipeline; auto mode selects app, Canvas 2D or OpenGL ES starter. External engines are not integrated yet. Run `npm ci && npm test` and `doctor` before building. No device benchmark has been verified.

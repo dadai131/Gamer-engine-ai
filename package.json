@@ -1,6 +1,6 @@
 {
   "name": "sketchware-engine-mcp",
-  "version": "3.0.0",
+  "version": "4.0.0-beta.1",
   "private": true,
   "type": "module",
   "description": "Local MCP Android project engine and offline APK toolchain",

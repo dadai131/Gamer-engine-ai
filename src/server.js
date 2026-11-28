@@ -1,3 +1,4 @@
+import { selectEngine } from './engine.js';
 import { world, polyAssets } from './fast.js';
 import { engines, sources, starter } from './studio.js';
 import { homedir } from 'node:os';
@@ -18,7 +19,7 @@ const requested = resolve(values.workspace || process.env.SW_WORKSPACE || join(h
 await prepareDirectory(requested);
 const workspace = await realpath(requested);
 const projects = new Projects(workspace);
-const server = new McpServer({ name: 'sketchware-engine-mcp', version: '3.0.0' });
+const server = new McpServer({ name: 'sketchware-engine-mcp', version: '4.0.0-beta.1' });
 
 function define(name, description, schema, handler, readOnlyHint = false) {
   server.registerTool(name, { description, inputSchema: schema, annotations: { readOnlyHint } },
@@ -73,4 +74,6 @@ define('apply_studio_template', 'Replace MainActivity with a native app, 2D or 3
 define('generate_world','Generate deterministic tilemap JSON with a guaranteed path from spawn to exit.',z.strictObject({seed:z.number().int(),width:z.number().int().min(5).max(128),height:z.number().int().min(5).max(128)}),async ({seed,width,height})=>world(seed,width,height),true);
 define('search_assets','Search free CC0 Poly Haven assets by type and keyword.',z.strictObject({type:z.enum(['models','textures','hdris']),query:z.string().max(100)}),(args,signal)=>polyAssets(args.type,args.query,signal),true);
 define('analyze_crash','Extract likely Android crash evidence from supplied logcat text.',z.strictObject({log:z.string().max(500000)}),async ({log})=>({evidence:log.split(/\r?\n/).filter(x=>/FATAL EXCEPTION|Caused by:|AndroidRuntime|ANR in|OutOfMemoryError/.test(x)).slice(0,80)}),true);
+define('select_engine','Select an available engine; defaults to Sketchware-compatible Android builds.',z.strictObject({mode:z.enum(['sketchware','auto']).optional(),kind:z.enum(['app','2d','3d']),preferred:z.enum(['modern_app','canvas2d','gles3d']).optional(),complexity:z.enum(['simple','advanced']).optional()}),async args=>selectEngine(args),true);
+define('apply_auto_engine','Choose and apply a native starter to MainActivity (overwrites existing screen).',z.strictObject({project:projectId,kind:z.enum(['app','2d','3d']),mode:z.enum(['sketchware','auto']).optional(),preferred:z.enum(['modern_app','canvas2d','gles3d']).optional(),title:z.string().min(1).max(100)}),async ({project,title,...options})=>{const plan=selectEngine(options);const pkg=await projects.use(project,async (_,meta)=>meta.packageName);const result=await projects.edit({project,screen:'MainActivity',source:starter(pkg,plan.engine,title)});return {plan,result};});
 await server.connect(new StdioServerTransport());
