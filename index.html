@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <title>LokiFilmes - Filmes, Séries, Animes e Doramas</title>
+    <meta name="description" content="Assista filmes, séries, animes e doramas online." />
+    <meta name="keywords" content="filmes, séries, animes, doramas, streaming, assistir online" />
+    <meta name="author" content="LokiFilmes" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="canonical" href="https://lokifilms.qzz.io/" />
+
+    <!-- Security headers devem ser configurados preferencialmente como headers HTTP no Vercel/Cloudflare. -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="LokiFilmes" />
+
+    <meta property="og:title" content="LokiFilmes - Filmes, Séries, Animes e Doramas" />
+    <meta property="og:description" content="Assista filmes, séries, animes e doramas online." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://lokifilms.qzz.io/" />
+    <meta property="og:site_name" content="LokiFilmes" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:image" content="https://lokifilms.qzz.io/og-image.jpg" />
+    <meta property="og:image:secure_url" content="https://lokifilms.qzz.io/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="LokiFilmes - Filmes, Séries, Animes e Doramas" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@LokiFilmes" />
+    <meta name="twitter:title" content="LokiFilmes - Filmes, Séries, Animes e Doramas" />
+    <meta name="twitter:description" content="Assista filmes, séries, animes e doramas online." />
+    <meta name="twitter:image" content="https://lokifilms.qzz.io/og-image.jpg" />
+    <meta name="twitter:image:alt" content="LokiFilmes - Filmes, Séries, Animes e Doramas" />
+    <meta itemprop="name" content="LokiFilmes - Filmes, Séries, Animes e Doramas" />
+    <meta itemprop="description" content="Assista filmes, séries, animes e doramas online." />
+    <meta itemprop="image" content="https://lokifilms.qzz.io/og-image.jpg" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' blob: https:; connect-src 'self' https://*.supabase.co https://*.tvmaze.com https://*.tmdb.org https://*.embedtv.lat; frame-src 'self' https://superflixapi.quest https://*.superflixapi.quest https://*.mgeb.top https://*.nhdapi.com https://*.primevicio.lat https://*.embedtv.lat https://*.xn--kcksk7a2bl5le7b6doc1h3f.com ;" />
+  </head>
+
+  <body class="dark">
+    <div id="player-container"></div>
+    <div id="root"></div>
+
+    <script src="/auto-player.js"></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

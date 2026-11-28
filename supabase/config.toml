@@ -1,0 +1,7 @@
+project_id = "xfqocptliyukeypvylom"
+
+[functions.tmdb]
+verify_jwt = false
+
+[functions.extract-stream]
+verify_jwt = false
