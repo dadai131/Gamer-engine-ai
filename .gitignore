@@ -1,0 +1,9 @@
+/node_modules/
+/.toolchain/
+/local-projects/
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+.env

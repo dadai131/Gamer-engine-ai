@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+case "$0" in
+    */*) here=${0%/*} ;;
+    *) here=. ;;
+esac
+root=$(CDPATH='' cd -- "$here" && pwd)
+node="$root/runtime/node/bin/node"
+if [ ! -x "$node" ]; then
+    node=node
+fi
+case "${1:-}" in
+    --self-test)
+        shift
+        export SW_REQUIRE_BUILD=1
+        exec "$node" --test "$root/test/mcp.test.js" "$@"
+        ;;
+    --config)
+        shift
+        exec "$node" "$root/scripts/config.js" "$@"
+        ;;
+    *) exec "$node" "$root/src/server.js" "$@" ;;
+esac

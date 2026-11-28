@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {world,fingerprint} from '../src/fast.js';import {mkdtemp,writeFile,rm} from 'node:fs/promises';import {tmpdir} from 'node:os';import {join} from 'node:path';
+test('world deterministic and traversable',()=>{const w=world(42,32,32);assert.deepEqual(w,world(42,32,32));assert.ok(w.tiles[1].slice(1,-1).every(x=>x===0));assert.ok(w.tiles.slice(1,-1).every(r=>r[30]===0));});
+test('fingerprint changes on edits',async()=>{const p=await mkdtemp(join(tmpdir(),'sw-'));try{await writeFile(join(p,'a'),'one');const a=await fingerprint(p);assert.equal(a,await fingerprint(p));await writeFile(join(p,'a'),'two');assert.notEqual(a,await fingerprint(p));}finally{await rm(p,{recursive:true,force:true});}});

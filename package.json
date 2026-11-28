@@ -1,0 +1,22 @@
+{
+  "name": "sketchware-engine-mcp",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local MCP Android project engine and offline APK toolchain",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "setup:toolchain": "node scripts/setup-toolchain.js",
+    "config": "node scripts/config.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "fflate": "0.8.2",
+    "proper-lockfile": "4.1.2",
+    "zod": "4.6.7"
+  }
+}

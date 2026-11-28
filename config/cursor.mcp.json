@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sketchware": {
+      "command": "node",
+      "args": ["/caminho/absoluto/sketchware-engine-mcp/src/server.js", "--workspace", "/caminho/absoluto/android-projects"]
+    }
+  }
+}
